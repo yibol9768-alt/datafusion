@@ -219,6 +219,33 @@ jobs:
         run: |
           # note the builder setup runs apt-get update / installs protobuf compiler
           apt-get install -y cmake
+      # The workspace artifact does not include the vendored C++ compiler
+      # built by the protoc feature. Cache only this dependency on fork pushes.
+      - name: Identify the protoc build environment
+        id: protoc-env
+        if: github.event.repository.fork && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_type == 'branch'
+        shell: bash
+        run: |
+          fingerprint="$(
+            {
+              rustc -vV
+              cmake --version
+              c++ --version
+              cat /etc/os-release
+              printf '%s\n' "$RUSTFLAGS" "$GITHUB_WORKSPACE"
+            } | sha256sum
+          )"
+          echo "fingerprint=${fingerprint%% *}" >> "$GITHUB_OUTPUT"
+      - name: Cache vendored protoc
+        if: steps.protoc-env.outcome == 'success'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830  # v4.3.0
+        with:
+          key: protoc-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.protoc-env.outputs.fingerprint }}-${{ hashFiles('Cargo.lock', 'Cargo.toml') }}
+          path: |
+            target/ci/build/protobuf-src-*
+            target/ci/.fingerprint/protobuf-src-*
+            target/ci/deps/libprotobuf_src-*
+            target/ci/deps/protobuf_src-*.d
       - name: Check datafusion-substrait (protoc)
         run: cargo xtask ci step check datafusion-substrait protoc
 
