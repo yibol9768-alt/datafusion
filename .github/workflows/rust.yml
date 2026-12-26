@@ -441,7 +441,7 @@ jobs:
       - name: Rust Dependency Cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
         with:
-          save-if: ${{ github.ref_name == 'main' }}
+          save-if: ${{ github.ref_name == 'main' || (github.event.repository.fork && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_type == 'branch') }}
           shared-key: "amd-ci"
       - name: Run tests (excluding doctests and datafusion-cli)
         run: cargo xtask ci step test workspace
@@ -540,7 +540,7 @@ jobs:
       - name: Rust Dependency Cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
         with:
-          save-if: ${{ github.ref_name == 'main' }}
+          save-if: ${{ github.ref_name == 'main' || (github.event.repository.fork && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_type == 'branch') }}
           shared-key: "amd-ci-linux-test-example"
       - name: Run examples
         run: |
@@ -815,7 +815,7 @@ jobs:
           - name: Rust Dependency Cache
             uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
             with:
-              save-if: ${{ github.ref_name == 'main' }}
+              save-if: ${{ github.ref_name == 'main' || (github.event.repository.fork && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_type == 'branch') }}
               shared-key: "amd-ci-clippy"
       - name: Install CMake
         # The all-features check builds snmalloc-sys, which requires CMake.
