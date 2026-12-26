@@ -453,12 +453,15 @@ jobs:
       - uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670  # v2.7.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          submodules: true
           fetch-depth: 1
-      - name: Setup Rust toolchain
-        uses: ./.github/actions/setup-builder
-        with:
-          rust-version: stable
+      - parallel:
+          - name: Setup Rust toolchain
+            uses: ./.github/actions/setup-builder
+            with:
+              rust-version: stable
+          - name: Fetch test data
+            # Resolve the gitlinks in this checkout, including non-tip commits.
+            run: git -c safe.directory="$GITHUB_WORKSPACE" -c protocol.version=2 submodule update --init --force --depth=1 --jobs 3
       - name: Install llvm-tools-preview
         run: rustup component add llvm-tools-preview
       - name: Install cargo-llvm-cov
@@ -558,12 +561,15 @@ jobs:
       - uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670  # v2.7.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          submodules: true
           fetch-depth: 1
-      - name: Setup Rust toolchain
-        uses: ./.github/actions/setup-builder
-        with:
-          rust-version: stable
+      - parallel:
+          - name: Setup Rust toolchain
+            uses: ./.github/actions/setup-builder
+            with:
+              rust-version: stable
+          - name: Fetch test data
+            # Resolve the gitlinks in this checkout, including non-tip commits.
+            run: git -c safe.directory="$GITHUB_WORKSPACE" -c protocol.version=2 submodule update --init --force --depth=1 --jobs 3
       - name: Rust Dependency Cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
         with:
@@ -591,12 +597,15 @@ jobs:
       - uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670  # v2.7.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          submodules: true
           fetch-depth: 1
-      - name: Setup Rust toolchain
-        uses: ./.github/actions/setup-builder
-        with:
-          rust-version: stable
+      - parallel:
+          - name: Setup Rust toolchain
+            uses: ./.github/actions/setup-builder
+            with:
+              rust-version: stable
+          - name: Fetch test data
+            # Resolve the gitlinks in this checkout, including non-tip commits.
+            run: git -c safe.directory="$GITHUB_WORKSPACE" -c protocol.version=2 submodule update --init --force --depth=1 --jobs 3
       - name: Rust Dependency Cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
         with:
@@ -670,13 +679,15 @@ jobs:
       - uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670  # v2.7.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          submodules: true
           fetch-depth: 1
       - parallel:
           - name: Setup Rust toolchain
             uses: ./.github/actions/setup-builder
             with:
               rust-version: stable
+          - name: Fetch test data
+            # Resolve the gitlinks in this checkout, including non-tip commits.
+            run: git -c safe.directory="$GITHUB_WORKSPACE" -c protocol.version=2 submodule update --init --force --depth=1 --jobs 3
           - name: Generate benchmark data and expected query results
             run: |
               mkdir -p datafusion/sqllogictest/test_files/tpch/data
@@ -840,12 +851,15 @@ jobs:
       - uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670  # v2.7.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          submodules: true
           fetch-depth: 1
-      - name: Setup Rust toolchain
-        uses: ./.github/actions/setup-builder
-        with:
-          rust-version: stable
+      - parallel:
+          - name: Setup Rust toolchain
+            uses: ./.github/actions/setup-builder
+            with:
+              rust-version: stable
+          - name: Fetch test data
+            # Resolve the gitlinks in this checkout, including non-tip commits.
+            run: git -c safe.directory="$GITHUB_WORKSPACE" -c protocol.version=2 submodule update --init --force --depth=1 --jobs 3
       - parallel:
           - name: Install Clippy
             run: rustup component add clippy
