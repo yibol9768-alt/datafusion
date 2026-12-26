@@ -570,6 +570,11 @@ jobs:
         uses: ./.github/actions/setup-builder
         with:
           rust-version: stable
+      - name: Rust Dependency Cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
+        with:
+          shared-key: "amd-ci-doc"
+          save-if: ${{ github.ref_name == 'main' || (github.event.repository.fork && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_type == 'branch') }}
       - name: Run doctests
         run: cargo xtask ci step test doctest
       - name: Verify Working Directory Clean
