@@ -653,6 +653,11 @@ jobs:
               make
               ./dbgen -f -s 0.1
               mv *.tbl ../datafusion/sqllogictest/test_files/tpch/data
+      - name: Rust Dependency Cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0  # v2.9.3
+        with:
+          shared-key: "amd-ci-bench"
+          save-if: ${{ github.ref_name == 'main' || (github.event.repository.fork && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_type == 'branch') }}
       - name: Verify that benchmark queries return expected results
         run: |
           cargo xtask ci step test benchmark-plan
